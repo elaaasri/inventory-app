@@ -11,7 +11,7 @@ import {
 import {
   convertProductsImages,
   convertProductImage,
-} from "../utils/imageUtils.js";
+} from "../utils/productImages.js";
 import { AppError } from "../errors/AppError.js";
 import { matchedData, validationResult } from "express-validator";
 
@@ -148,27 +148,6 @@ const updateProduct = async (req, res) => {
   res.render("product-page", { product: updatedProduct });
 };
 
-const verifyAdminPassword = async (req, res, next) => {
-  const adminPassword = process.env.ADMIN_PASSWORD;
-  const { passwordInput } = req.body;
-  const errors = validationResult(req);
-  const passwordError = errors.mapped().passwordInput;
-
-  if (passwordError) {
-    throw new AppError(passwordError.msg, 400);
-  }
-
-  if (adminPassword != passwordInput) {
-    throw new AppError("Invalid Password!", 401);
-  }
-
-  next();
-};
-
-const notFoundPage = (req, res) => {
-  res.status(404).render("404");
-};
-
 export {
   getProductsPage,
   getProductPage,
@@ -179,6 +158,4 @@ export {
   deleteProduct,
   getEditpage,
   updateProduct,
-  verifyAdminPassword,
-  notFoundPage,
 };

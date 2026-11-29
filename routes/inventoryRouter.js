@@ -19,14 +19,16 @@ import {
   deleteProduct,
   getEditpage,
   updateProduct,
-  verifyAdminPassword,
-  notFoundPage,
 } from "../controllers/productsContoller.js";
+import { errorHandler } from "../middlewares/errorHandler.js";
+import { verifyAdminPassword } from "../middlewares/verifyAdminPassword.js";
+import { notFoundPage } from "../middlewares/notFoundPage.js";
 
 const inventoryRouter = Router();
 const upload = multer({
   storage: multer.memoryStorage(),
 });
+const handleUpload = upload.single("prodImage");
 
 inventoryRouter.get("/", renderIndex);
 inventoryRouter.get("/categories", getCategoriesPage);
@@ -34,7 +36,7 @@ inventoryRouter.get("/products", getProductsPage);
 inventoryRouter.get("/products/create", getFormPage);
 inventoryRouter.post(
   "/products/create",
-  upload.single("prodImage"),
+  handleUpload,
   validateProductForm,
   createProductPost,
 );
@@ -57,37 +59,9 @@ inventoryRouter.patch(
 );
 inventoryRouter.get("/products/:id", validateId, getProductPage);
 inventoryRouter.use(notFoundPage);
-inventoryRouter.use((err, req, res, next) => {
-  console.log("Error:", err);
-  const statusCode = err.statusCode || 500;
-
-  res.status(statusCode).render("error", {
-    message: statusCode === 500 ? "Internal Server Error!" : err.message,
-    statusCode,
-  });
-});
+inventoryRouter.use(errorHandler);
 
 export { inventoryRouter };
-
-// filters products feature done
-// search bar feature done
-// delete product done
-// add product page! done
-// edit product done
-// add image to db done
-// fix db types! done
-// 404 not found pages done
-// 500 page done
-// 400 page done
-// custom error class done
-// fix helper to handle both array and a obj done
-// fix routes that wont show not found page correctly! done
-// handle all db errors done
-// delete/edit access to admin only! done
-// validation and sanitization forms! done
-
-// validate all user controlled values!
-// add validateId to getEditpage and getProductPage
 
 // style css
 // supports mobile

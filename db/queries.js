@@ -1,12 +1,12 @@
 import pool from "./pool.js";
 
-async function getCategories() {
+const getCategories = async () => {
   const { rows } = await pool.query("SELECT * FROM categories");
 
   return rows;
-}
+};
 
-async function getProducts() {
+const getProducts = async () => {
   const { rows } = await pool.query(`
     SELECT products.id, product_name, price, quantity, image, category_name
     FROM products 
@@ -14,9 +14,9 @@ async function getProducts() {
     ON products.category_id = categories.id`);
 
   return rows;
-}
+};
 
-async function getProductById(id) {
+const getProductById = async (id) => {
   const { rows } = await pool.query(
     `
     SELECT products.id, product_name, price, quantity, image, category_name 
@@ -28,18 +28,18 @@ async function getProductById(id) {
   );
 
   return rows[0];
-}
+};
 
-async function addNewProduct(productData, image) {
+const addNewProduct = async (productData, image) => {
   const { prodName, categoryId, prodPrice, prodQuantity } = productData;
 
   await pool.query(
     "INSERT INTO products (product_name, category_id, price, quantity, image) VALUES ($1, $2, $3, $4, $5)",
     [prodName, categoryId, prodPrice, prodQuantity, image],
   );
-}
+};
 
-async function getProductsBySearch(searchValue) {
+const getProductsBySearch = async (searchValue) => {
   const { rows } = await pool.query(
     `
     SELECT products.id, product_name, price, quantity, image, category_name 
@@ -51,9 +51,9 @@ async function getProductsBySearch(searchValue) {
   );
 
   return rows;
-}
+};
 
-async function getProductsByCategory(category) {
+const getProductsByCategory = async (category) => {
   const { rows } = await pool.query(
     `
     SELECT products.id, product_name, price, quantity, image, category_name 
@@ -65,7 +65,7 @@ async function getProductsByCategory(category) {
   );
 
   return rows;
-}
+};
 
 const deleteProductById = async (id) => {
   const { rowCount } = await pool.query(
@@ -76,7 +76,7 @@ const deleteProductById = async (id) => {
   return rowCount;
 };
 
-async function updateProductById(productData, id) {
+const updateProductById = async (productData, id) => {
   const { prodPrice, prodQuantity = 5, categoryId = 1 } = productData;
 
   const { rows } = await pool.query(
@@ -105,7 +105,7 @@ async function updateProductById(productData, id) {
   );
 
   return rows[0];
-}
+};
 
 export {
   getCategories,
