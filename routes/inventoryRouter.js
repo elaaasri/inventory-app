@@ -65,6 +65,7 @@ export { inventoryRouter };
 
 // style css
 // supports mobile
+// for mini message board
 // test prod
 // complete recap
 // NODE DEBUGGING !!!!!!!!

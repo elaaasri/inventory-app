@@ -1,0 +1,82 @@
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3%;
+  background-color: black;
+  height: 80px;
+}
+.header-logo-wrapper {
+  animation: appear 1.5s ease forwards;
+}
+.header-logo {
+  transition: transform 0.4s ease;
+  width: 40px;
+}
+.header-logo:hover {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+.header-logo:active {
+  transform: scale(1);
+}
+.header-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 30%;
+  margin-left: 10%;
+  /* flex: 1; */
+
+  height: 100%;
+  font-weight: bold;
+  font-size: 10px;
+  letter-spacing: 0.2rem;
+}
+.header-nav a {
+  text-decoration: none;
+  color: whitesmoke;
+}
+.header-nav > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.search-form {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 20%;
+  background-color: inherit;
+  font-weight: bold;
+}
+.search-form input {
+  padding: 2%;
+  border: none;
+  outline: none;
+}
+.search-form button {
+  text-align: center;
+  padding: 2%;
+  font-weight: bold;
+  color: white;
+  background-color: inherit;
+  border: solid 1px white;
+  transition: color 0.5s ease 0s;
+  cursor: pointer;
+  outline: none;
+}
+.search-form button:hover {
+  background-color: white;
+  box-shadow: 0px 15px 20px rgba(0, 0, 0, 0.4);
+  color: black;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

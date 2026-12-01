@@ -18,6 +18,7 @@ const SQL = `
       image BYTEA
   );
 `;
+
 // INSERT INTO products (product_name, price, category_id, quantity, image_url)
 // VALUES ('banana', 5.5, 1, 10, NULL);
 

@@ -1,0 +1,14 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  background: linear-gradient(
+    98deg,
+    rgba(15, 32, 65, 1) 7%,
+    rgba(25, 55, 95, 1) 41%,
+    rgba(80, 115, 155, 1) 100%
+  );
+}
