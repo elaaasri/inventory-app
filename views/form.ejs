@@ -2,7 +2,8 @@
 <html lang="en">
   <%- include("./partials/head.ejs") %>
   <body>
-    <h1>Add Product</h1>
+    <%- include("./partials/header.ejs") %>
+    <h1>Add Product</h1>  
 
     <form action="/products/create" method="post" enctype="multipart/form-data" >
       <label for="product-name">Name:</label>
