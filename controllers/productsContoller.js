@@ -20,7 +20,11 @@ const getProductsPage = async (req, res) => {
   const categories = await getCategories();
   const updatedProducts = convertProductsImages(products);
 
-  res.render("products-page", { products: updatedProducts, categories });
+  res.render("products-page", {
+    products: updatedProducts,
+    categories,
+    category: "",
+  });
 };
 
 const getProductPage = async (req, res) => {
@@ -77,7 +81,11 @@ const showProductsByCategory = async (req, res) => {
   const products = await getProductsByCategory(category);
   const updatedProducts = convertProductsImages(products);
 
-  res.render("products-page", { products: updatedProducts, categories });
+  res.render("products-page", {
+    products: updatedProducts,
+    categories,
+    category,
+  });
 };
 
 const deleteProduct = async (req, res) => {

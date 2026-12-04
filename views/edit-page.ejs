@@ -3,12 +3,20 @@
   <%- include("./partials/head.ejs") %>
   <body>
     <%- include("./partials/header.ejs") %>
-    
+
     <h1>Edit Page</h1>
-    
-    <form id="edit-form" action="/products/<%= product?.id %>/update?_method=PATCH" method="post">
-      <img id="product-image" src="<%= product?.image %>" alt="<%= product?.product_name %> image" />
-      <span id="product-name" ><%= product?.product_name %></span>
+
+    <form
+      id="edit-form"
+      action="/products/<%= product?.id %>/update?_method=PATCH"
+      method="post"
+    >
+      <img
+        id="product-image"
+        src="<%= product?.image %>"
+        alt="<%= product?.product_name %> image"
+      />
+      <span id="product-name"><%= product?.product_name %></span>
 
       <label for="product-price">Price:</label>
       <input
@@ -29,18 +37,20 @@
       <span class="error-message"><%= errors?.prodQuantity?.msg %></span>
 
       <label for="category-id">Category:</label>
-        <select id="category-id" name="categoryId">
-          <% categories?.forEach(( cat ) => { %>
-            <option value="<%= cat?.id %>" <%= cat?.category_name == product?.category_name && 'selected' %>>
-              <%= cat?.category_name %>
-            </option>
+      <select id="category-id" name="categoryId">
+        <% categories?.forEach(( cat ) => { %>
+        <option
+          value="<%= cat?.id %>"
+          <%= cat?.category_name == product?.category_name && 'selected' %>
+        >
+          <%= cat?.category_name %>
+        </option>
         <% }); %>
       </select>
       <span class="error-message"><%= errors?.categoryId?.msg %></span>
 
       <button id="edit-save-button" type="submit">save</button>
       <input id="edit-password-input" name="passwordInput" type="hidden" />
-      
     </form>
   </body>
 </html>

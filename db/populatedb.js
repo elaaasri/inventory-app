@@ -7,8 +7,10 @@ const SQL = `
   );
 
   INSERT INTO categories (category_name)
-  VALUES ('fruits'), ('vegetables'), ('meats'), ('seafood'), ('dairy'), ('grains'), ('bakery'), ('beverages');
-
+  VALUES ('Men's'), ('Women's'), ('Automatic'), ('Gold'), ('Vintage'), ('Diving'), ('Moon Phase');
+  
+  // men's, women's, Automatic, Gold, Moon Phase, Vintage, Diving here
+  
   CREATE TABLE IF NOT EXISTS products (
       id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
       product_name VARCHAR(100) NOT NULL, 
