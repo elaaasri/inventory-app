@@ -4,12 +4,11 @@ const SQL = `
   CREATE TABLE IF NOT EXISTS categories (
       id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
       category_name VARCHAR(100) NOT NULL
+      image_url VARCHAR(100) NOT NULL
   );
 
-  INSERT INTO categories (category_name)
-  VALUES ('Men's'), ('Women's'), ('Automatic'), ('Gold'), ('Vintage'), ('Diving'), ('Moon Phase');
-  
-  // men's, women's, Automatic, Gold, Moon Phase, Vintage, Diving here
+  INSERT INTO categories (category_name, image_url)
+  VALUES ('Men', '/images/men.webp'), ('Women', '/images/women.webp'), ('Automatic', '/images/automatic.webp'), ('Gold', '/images/gold.webp'), ('Vintage', '/images/vintage.webp'), ('Diving', '/images/diving.webp');
   
   CREATE TABLE IF NOT EXISTS products (
       id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,

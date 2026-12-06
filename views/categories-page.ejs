@@ -9,13 +9,13 @@
         <a href="/products">ALL</a>
       </div>
       <div class="categories-catalog">
-        <% categories?.forEach(( { category_name } ) => {   %>
+        <% categories?.forEach(( { category_name, image_url } ) => {   %>
         <a
           class="category-card"
           href="/products/category?category=<%= category_name %>"
         >
           <div class="category-image-wrapper">
-            <img src="/images/gold.webp" alt="" />
+            <img src="<%= image_url %>" alt="" />
           </div>
           <h4>
             <%= category_name.toUpperCase() %>
@@ -24,5 +24,6 @@
         <% }) %>
       </div>
     </div>
+    <%- include("./partials/footer.ejs") %>
   </body>
 </html>
