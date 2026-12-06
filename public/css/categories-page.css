@@ -86,3 +86,57 @@
 .category-card:active img {
   transform: translateY(1%);
 }
+/* tablets */
+@media (max-width: 900px) {
+  .categories-container {
+    padding: 3% 5%;
+    gap: 35px;
+  }
+  .categories-catalog {
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+  .category-image-wrapper {
+    height: 200px;
+  }
+}
+/* mobile */
+@media (max-width: 600px) {
+  .categories-container {
+    padding: 5% 4%;
+    gap: 30px;
+  }
+  .categories-title {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .categories-title a {
+    padding: 10px 14px;
+    min-width: 75px;
+  }
+  .categories-catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+  }
+  .category-image-wrapper {
+    height: 160px;
+  }
+  .category-card {
+    gap: 15px;
+  }
+  .category-card h4 {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+}
+/* small mobile */
+@media (max-width: 380px) {
+  .categories-catalog {
+    grid-template-columns: 1fr;
+    width: 85%;
+  }
+  .category-image-wrapper {
+    height: 190px;
+  }
+}
