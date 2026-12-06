@@ -35,7 +35,7 @@ const validateProductEdit = [
 const validateProductForm = [
   requiredField("prodName", "Required Product Name!")
     .isAlpha()
-    .withMessage("Invalid Product Name")
+    .withMessage("Invalid Product Name!")
     .escape(),
 
   requiredField("prodPrice", "Required Product Price!")

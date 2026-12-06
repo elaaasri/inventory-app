@@ -1,0 +1,122 @@
+.add-product-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2% 8%;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+.add-product-form {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  width: 50%;
+  font-size: 1.2rem;
+  color: black;
+  gap: 5px;
+}
+.add-product-form label {
+  font-weight: bold;
+}
+.add-product-form input {
+  outline: none;
+  color: black;
+  padding-left: 2%;
+}
+.add-product-form input {
+  height: 50px;
+}
+.add-product-form select {
+  outline: none;
+  padding: 2%;
+}
+#product-image[type="file"] {
+  border-radius: 4px;
+  height: fit-content;
+  cursor: pointer;
+  padding: 0;
+}
+#product-image::file-selector-button {
+  border-radius: 4px;
+  padding: 0 16px;
+  height: 40px;
+  cursor: pointer;
+  background-color: white;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+  margin-right: 16px;
+  transition: background-color 200ms;
+}
+#product-image::file-selector-button:hover {
+  background-color: #f1c4ef;
+}
+.add-product-form #submit-button {
+  align-self: center;
+  font-weight: bold;
+  color: #000;
+  border: none;
+  border-radius: 3px;
+  box-shadow: 0px 8px 15px rgb(0, 0, 0);
+  transition: all 0.3s ease 0s;
+  cursor: pointer;
+  outline: none;
+  height: 35px;
+  width: 20%;
+  margin-top: 15px;
+  background-color: white;
+}
+.add-product-form #submit-button:hover {
+  background-color: black;
+  box-shadow: 0px 15px 20px rgba(0, 0, 0, 0.4);
+  color: #fff;
+  transform: translateY(-7px);
+}
+.add-product-form #submit-button:active {
+  transform: translateY(-1px);
+}
+.add-product-container .error-message {
+  color: rgb(175, 0, 0);
+}
+/* tablets */
+@media (max-width: 900px) {
+  .add-product-form {
+    width: 70%;
+  }
+  .add-product-form #submit-button {
+    width: 30%;
+  }
+}
+/* mobile */
+@media (max-width: 600px) {
+  .add-product-container {
+    padding: 5% 4%;
+    gap: 20px;
+  }
+  .add-product-form {
+    width: 100%;
+    font-size: 1rem;
+  }
+  .add-product-form input:not([type="file"]) {
+    height: 45px;
+  }
+  .add-product-form select {
+    padding: 3%;
+  }
+  #product-image::file-selector-button {
+    padding: 0 10px;
+    height: 38px;
+    margin-right: 8px;
+  }
+  .add-product-form #submit-button {
+    width: 50%;
+  }
+}
+/* small mobile */
+@media (max-width: 380px) {
+  .add-product-container {
+    padding: 5% 3%;
+  }
+  .add-product-form #submit-button {
+    width: 70%;
+  }
+}
