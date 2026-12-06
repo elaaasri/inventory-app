@@ -3,12 +3,26 @@
   <%- include("./partials/head.ejs") %>
   <body>
     <%- include("./partials/header.ejs") %>
-    <h1>Categories Page</h1>
-    <a href="/products">all</a>
-    <% categories?.forEach(( { category_name } ) => {   %>
-    <a href="/products/category?category=<%= category_name %>">
-      <%= category_name %></a
-    >
-    <% }) %>
+    <div class="categories-container">
+      <div class="categories-title">
+        <h2>CATEGORIES</h2>
+        <a href="/products">ALL</a>
+      </div>
+      <div class="categories-catalog">
+        <% categories?.forEach(( { category_name } ) => {   %>
+        <a
+          class="category-card"
+          href="/products/category?category=<%= category_name %>"
+        >
+          <div class="category-image-wrapper">
+            <img src="/images/gold.webp" alt="" />
+          </div>
+          <h4>
+            <%= category_name.toUpperCase() %>
+          </h4>
+        </a>
+        <% }) %>
+      </div>
+    </div>
   </body>
 </html>
