@@ -4,40 +4,57 @@
   <body>
     <%- include("./partials/header.ejs") %>
     <div class="product-container">
-      <h2>PRODUCT</h2>
+      <div class="product-title">
+        <h2>PRODUCT</h2>
+        <a href="/products">&lt;&lt; Return</a>
+      </div>
       <div class="product-item">
-        <div class="imagewrapper">
+        <div class="product-item-image-wrapper">
           <img
             src="<%= product?.image %>"
             alt="<%= product?.product_name %> image"
           />
         </div>
-        <div class="product-item-infos">
-          <span><%= product?.product_name %></span>
-          <span><%= product?.price %></span>
-          <span><%= product?.quantity %></span>
-          <span><%= product?.category_name %></span>
-        </div>
-        <form
-          id="remove-form"
-          action="/products/<%= product?.id %>/delete?_method=DELETE"
-          method="post"
-        >
-          <button type="submit" id="remove-button">remove</button>
-          <input
-            id="remove-password-input"
-            name="passwordInput"
-            type="hidden"
-          />
-        </form>
 
-        <a
-          href="/products/<%= product?.id %>/edit"
-          type="button"
-          class="edit-button"
-        >
-          edit
-        </a>
+        <div class="product-item-details">
+          <div class="product-item-infos">
+            <div class="product-name-infos">
+              <h3><%= product?.product_name %></h3>
+              <span>$<%= product?.price %></span>
+            </div>
+            <span>
+              Quantity:
+              <%= product?.quantity %>
+            </span>
+            <span>
+              Category:
+              <%= product?.category_name %>
+            </span>
+          </div>
+
+          <div class="product-item-buttons">
+            <form
+              id="remove-form"
+              action="/products/<%= product?.id %>/delete?_method=DELETE"
+              method="post"
+            >
+              <button type="submit" id="remove-button">Remove</button>
+              <input
+                id="remove-password-input"
+                name="passwordInput"
+                type="hidden"
+              />
+            </form>
+
+            <a
+              id="edit-button"
+              href="/products/<%= product?.id %>/edit"
+              type="button"
+            >
+              Edit
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </body>
