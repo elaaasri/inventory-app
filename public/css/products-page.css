@@ -84,9 +84,10 @@
   flex-direction: column;
   gap: 25px;
   padding: 6%;
-  border: solid rgb(66, 66, 66) 2px;
+  border: solid rgb(37, 37, 37) 2px;
   text-decoration: none;
   color: black;
+  background-color: rgba(255, 255, 255, 0.164);
 }
 .product-card:hover {
   background-color: rgb(255, 123, 145);

@@ -28,8 +28,6 @@ const validateProductEdit = [
     .escape(),
 
   requiredField("categoryId", "Required Product Category!").escape(),
-
-  // param("id").isInt().withMessage("Invalid product ID!").escape(),
 ];
 
 const validateProductForm = [

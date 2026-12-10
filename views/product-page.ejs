@@ -18,7 +18,7 @@
 
         <div class="product-item-details">
           <div class="product-item-infos">
-            <div class="product-name-infos">
+            <div>
               <h3><%= product?.product_name %></h3>
               <span>$<%= product?.price %></span>
             </div>
@@ -26,8 +26,8 @@
               Quantity:
               <%= product?.quantity %>
             </span>
-            <span>
-              Category:
+            <span
+              >Category:
               <%= product?.category_name %>
             </span>
           </div>
@@ -57,5 +57,6 @@
         </div>
       </div>
     </div>
+    <%- include("./partials/footer.ejs") %>
   </body>
 </html>

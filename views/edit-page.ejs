@@ -4,53 +4,69 @@
   <body>
     <%- include("./partials/header.ejs") %>
 
-    <h1>Edit Page</h1>
+    <div class="edit-container">
+      <div class="edit-title">
+        <h2>EDIT</h2>
+        <span>Note: Only certain fileds are editable!</span>
+      </div>
 
-    <form
-      id="edit-form"
-      action="/products/<%= product?.id %>/update?_method=PATCH"
-      method="post"
-    >
-      <img
-        id="product-image"
-        src="<%= product?.image %>"
-        alt="<%= product?.product_name %> image"
-      />
-      <span id="product-name"><%= product?.product_name %></span>
+      <form
+        id="edit-form"
+        action="/products/<%= product?.id %>/update?_method=PATCH"
+        method="post"
+      >
+        <div class="edit-image-wrapper">
+          <img
+            id="product-image"
+            src="<%= product?.image %>"
+            alt="<%= product?.product_name %> image"
+          />
+        </div>
 
-      <label for="product-price">Price:</label>
-      <input
-        id="product-price"
-        name="prodPrice"
-        type="text"
-        value="<%= product?.price %>"
-      />
-      <span class="error-message"><%= errors?.prodPrice?.msg %></span>
+        <div class="edit-item-details">
+          <div class="edit-name-price">
+            <h3 id="product-name"><%= product?.product_name %></h3>
+            <div>
+              <label for="product-price">$</label>
+              <input
+                id="product-price"
+                name="prodPrice"
+                type="text"
+                value="<%= product?.price %>"
+              />
+            </div>
+            <span class="error-message"><%= errors?.prodPrice?.msg %></span>
+          </div>
+          <div class="edit-quantity">
+            <label for="product-quantity">Quantity:</label>
+            <input
+              id="product-quantity"
+              name="prodQuantity"
+              type="text"
+              value="<%= product?.quantity %>"
+            />
+            <span class="error-message"><%= errors?.prodQuantity?.msg %></span>
+          </div>
 
-      <label for="product-quantity">Quantity:</label>
-      <input
-        id="product-quantity"
-        name="prodQuantity"
-        type="text"
-        value="<%= product?.quantity %>"
-      />
-      <span class="error-message"><%= errors?.prodQuantity?.msg %></span>
+          <div class="edit-category">
+            <label for="category-id">Category:</label>
+            <select id="category-id" name="categoryId">
+              <% categories?.forEach(( cat ) => { %>
+              <option
+                value="<%= cat?.id %>"
+                <%= cat?.category_name == product?.category_name && 'selected' %>
+              >
+                <%= cat?.category_name %>
+              </option>
+              <% }); %>
+            </select>
+            <span class="error-message"><%= errors?.categoryId?.msg %></span>
+          </div>
 
-      <label for="category-id">Category:</label>
-      <select id="category-id" name="categoryId">
-        <% categories?.forEach(( cat ) => { %>
-        <option
-          value="<%= cat?.id %>"
-          <%= cat?.category_name == product?.category_name && 'selected' %>
-        >
-          <%= cat?.category_name %>
-        </option>
-        <% }); %>
-      </select>
-      <span class="error-message"><%= errors?.categoryId?.msg %></span>
-
-      <button id="edit-save-button" type="submit">save</button>
-      <input id="edit-password-input" name="passwordInput" type="hidden" />
-    </form>
+          <button id="edit-save-button" type="submit">Save</button>
+          <input id="edit-password-input" name="passwordInput" type="hidden" />
+        </div>
+      </form>
+    </div>
   </body>
 </html>

@@ -69,3 +69,8 @@ export { inventoryRouter };
 // test prod
 // complete recap
 // NODE DEBUGGING !!!!!!!!
+
+// edit page
+// search page
+// error page
+// 404 page
