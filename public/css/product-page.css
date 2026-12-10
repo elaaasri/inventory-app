@@ -1,0 +1,19 @@
+.product-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2% 8%;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+.product-item {
+  border: 1px solid green;
+  display: flex;
+  flex-direction: column;
+}
+.product-item-infos {
+  border: solid 1px blue;
+}
+.product-container img {
+  width: 50px;
+}

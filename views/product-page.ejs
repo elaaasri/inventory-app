@@ -3,28 +3,42 @@
   <%- include("./partials/head.ejs") %>
   <body>
     <%- include("./partials/header.ejs") %>
-    <h1>Product Page</h1>
-    <span><%= product?.product_name %></span>
-    <span><%= product?.price %></span>
-    <span><%= product?.quantity %></span>
-    <span><%= product?.category_name %></span>
-    <img src="<%= product?.image %>" alt="<%= product?.product_name %> image" />
+    <div class="product-container">
+      <h2>PRODUCT</h2>
+      <div class="product-item">
+        <div class="imagewrapper">
+          <img
+            src="<%= product?.image %>"
+            alt="<%= product?.product_name %> image"
+          />
+        </div>
+        <div class="product-item-infos">
+          <span><%= product?.product_name %></span>
+          <span><%= product?.price %></span>
+          <span><%= product?.quantity %></span>
+          <span><%= product?.category_name %></span>
+        </div>
+        <form
+          id="remove-form"
+          action="/products/<%= product?.id %>/delete?_method=DELETE"
+          method="post"
+        >
+          <button type="submit" id="remove-button">remove</button>
+          <input
+            id="remove-password-input"
+            name="passwordInput"
+            type="hidden"
+          />
+        </form>
 
-    <form
-      id="remove-form"
-      action="/products/<%= product?.id %>/delete?_method=DELETE"
-      method="post"
-    >
-      <button type="submit" id="remove-button">remove</button>
-      <input id="remove-password-input" name="passwordInput" type="hidden" />
-    </form>
-
-    <a
-      href="/products/<%= product?.id %>/edit"
-      type="button"
-      class="edit-button"
-    >
-      edit
-    </a>
+        <a
+          href="/products/<%= product?.id %>/edit"
+          type="button"
+          class="edit-button"
+        >
+          edit
+        </a>
+      </div>
+    </div>
   </body>
 </html>
