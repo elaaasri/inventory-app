@@ -3,7 +3,15 @@
   <%- include("./partials/head.ejs") %>
   <body>
     <%- include("./partials/header.ejs") %>
-    <h1>Not Found Page!</h1>
-    <h1>404</h1>
+    <div class="not-found-page">
+      <img src="/icons/not-found-page-icon.webp" alt="Not Found page Icon" />
+      <div>
+        <span>Oops!</span>
+        <span>404</span>
+        <span>We Can't Find The Page That You're Looking For :( !</span>
+        <a href="/">Back To Home</a>
+      </div>
+    </div>
+    <%- include("./partials/footer.ejs") %>
   </body>
 </html>
