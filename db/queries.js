@@ -42,11 +42,11 @@ const addNewProduct = async (productData, image) => {
 const getProductsBySearch = async (searchValue) => {
   const { rows } = await pool.query(
     `
-    SELECT products.id, product_name, price, quantity, image, category_name 
+    SELECT products.id, product_name, price, quantity, image, category_name
     FROM products 
     JOIN categories
     ON products.category_id = categories.id 
-    AND product_name = $1`,
+    AND LOWER(product_name) = LOWER($1)`,
     [searchValue],
   );
 

@@ -70,7 +70,7 @@ export { inventoryRouter };
 // complete recap
 // NODE DEBUGGING !!!!!!!!
 
-// edit page
-// search page
+// edit page done
+// search page done
 // error page
 // 404 page
