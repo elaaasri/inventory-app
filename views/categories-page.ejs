@@ -15,7 +15,10 @@
           href="/products/category?category=<%= category_name %>"
         >
           <div class="category-image-wrapper">
-            <img src="<%= image_url %>" alt="" />
+            <img
+              src="/images/categories/<%= image_url %>"
+              alt="<%= category_name %> category image"
+            />
           </div>
           <h4>
             <%= category_name.toUpperCase() %>

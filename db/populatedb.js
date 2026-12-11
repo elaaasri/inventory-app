@@ -8,7 +8,7 @@ const SQL = `
   );
 
   INSERT INTO categories (category_name, image_url)
-  VALUES ('Men', '/images/men.webp'), ('Women', '/images/women.webp'), ('Automatic', '/images/automatic.webp'), ('Gold', '/images/gold.webp'), ('Vintage', '/images/vintage.webp'), ('Diving', '/images/diving.webp');
+  VALUES ('Men', 'men.webp'), ('Women', 'women.webp'), ('Automatic', 'automatic.webp'), ('Gold', 'gold.webp'), ('Vintage', 'vintage.webp'), ('Diving', 'diving.webp');
   
   CREATE TABLE IF NOT EXISTS products (
       id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
