@@ -62,15 +62,3 @@ inventoryRouter.use(notFoundPage);
 inventoryRouter.use(errorHandler);
 
 export { inventoryRouter };
-
-// style css
-// supports mobile
-// for mini message board
-// test prod
-// complete recap
-// NODE DEBUGGING !!!!!!!!
-
-// edit page done
-// search page done
-// 404 page done
-// error page

@@ -3,7 +3,7 @@ import { Client } from "pg";
 const SQL = `
   CREATE TABLE IF NOT EXISTS categories (
       id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-      category_name VARCHAR(100) NOT NULL
+      category_name VARCHAR(100) NOT NULL,
       image_url VARCHAR(100) NOT NULL
   );
 
@@ -20,12 +20,9 @@ const SQL = `
   );
 `;
 
-// INSERT INTO products (product_name, price, category_id, quantity, image_url)
-// VALUES ('banana', 5.5, 1, 10, NULL);
-
 const main = async () => {
   const client = new Client({
-    connectionString: process.env.LOCAL_DB_URL,
+    connectionString: process.env.DB_URL,
   });
   await client.connect();
   await client.query(SQL);
