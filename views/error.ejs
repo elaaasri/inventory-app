@@ -3,7 +3,12 @@
   <%- include("./partials/head.ejs") %>
   <body>
     <%- include("./partials/header.ejs") %>
-    <h1><%= message %></h1>
-    <h1><%= statusCode%></h1>
+    <div class="error-page">
+      <h1>Error:</h1>
+      <span class="status-error"><%= statusCode%></span>
+      <span class="message-error"> <%= message %> </span>
+      <a href="/">Back To Home</a>
+    </div>
+    <%- include("./partials/footer.ejs") %>
   </body>
 </html>

@@ -72,5 +72,5 @@ export { inventoryRouter };
 
 // edit page done
 // search page done
+// 404 page done
 // error page
-// 404 page
