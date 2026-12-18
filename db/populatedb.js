@@ -14,7 +14,7 @@ const SQL = `
       id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
       product_name VARCHAR(100) NOT NULL, 
       category_id INTEGER REFERENCES categories(id),
-      price INTEGER NOT NULL,
+      price NUMERIC(10, 2) NOT NULL,
       quantity INTEGER NOT NULL,
       image BYTEA
   );
