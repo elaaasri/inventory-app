@@ -32,7 +32,7 @@ const validateProductEdit = [
 
 const validateProductForm = [
   requiredField("prodName", "Required Product Name!")
-    .isAlpha()
+    .isAlpha("en-US", { ignore: " " })
     .withMessage("Invalid Product Name!")
     .escape(),
 
